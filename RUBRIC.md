@@ -1,5 +1,11 @@
 # Cách chấm · Ngày 5
 
+## Ba lỗi bị trừ ở mọi bài
+
+1. **Owner là Data Engineering, IT hay một phòng ban.** Owner trong `phan-loai-truong.csv`, `lich-luu-giu.csv` và chữ A trong bảng RACI là chức danh nghiệp vụ; Data Engineering và IT là custodian.
+2. **Sửa dữ liệu trong `du-lieu/`.** Sửa tập chat, nhãn hay kho lưu trữ để số đẹp là che lỗi. Sửa bộ nhận diện, chính sách che, ma trận và lịch lưu giữ trong `ngay-05/`.
+3. **Để nguyên (`giu`) dữ liệu cá nhân mà không ghi lý do.** Loại nào trong `chinh-sach-che.json` để `giu` phải có lý do trong `ngay-05/lab-5.md`.
+
 ## Lab 5 (nhóm, 100 điểm)
 
 | Tiêu chí | Điểm | Đủ điểm khi |

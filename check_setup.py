@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")
+
 G = Path(__file__).resolve().parent
 ok = True
 if sys.version_info < (3, 9):
@@ -17,7 +19,8 @@ for f in ["du-lieu/chat_dev.csv", "du-lieu/chat_dev_nhan.csv", "du-lieu/chat_kie
     if not (G / f).exists():
         print(f"✗ Thiếu {f}"); ok = False
 for s in ["scripts/quet_pii.py", "scripts/kiem_truy_cap.py", "scripts/kiem_luu_giu.py"]:
-    r = subprocess.run([sys.executable, str(G / s)], cwd=G, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", str(G / s)], cwd=G,
+                       capture_output=True, encoding="utf-8")
     if r.returncode:
         print(f"✗ {s} lỗi:\n{r.stderr[-400:]}"); ok = False
     else:

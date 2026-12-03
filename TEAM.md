@@ -6,7 +6,9 @@
 
 ## Thành viên
 
-| STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Phần việc Checkpoint 1 |
+Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi phần việc ở Lab 5 và Checkpoint 1 vào cột Phân công.
+
+| STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
@@ -26,7 +28,7 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Ngư
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### <Tên GitHub>
+### @ten-github
 
 - Việc đã làm:
 - Điều học được:

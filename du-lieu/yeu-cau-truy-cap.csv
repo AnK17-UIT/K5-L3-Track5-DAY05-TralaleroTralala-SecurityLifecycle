@@ -1,0 +1,11 @@
+ma_yc,nguoi,vai_tro,truong,muc_dich,co_ticket,thoi_diem
+Y01,Lan,tong_dai_vien,hanh_khach.ho_ten;hanh_khach.so_dien_thoai,goi_lai_khach,co,trong_ca
+Y02,Lan,tong_dai_vien,tai_xe.so_cccd,goi_lai_khach,co,trong_ca
+Y03,Khoa,nha_khoa_hoc_du_lieu,chuyen_di.diem_don_vi_do_kinh_do;chuyen_di.gia_cuoc_vnd,huan_luyen_mo_hinh_gia,khong,trong_ca
+Y04,Khoa,nha_khoa_hoc_du_lieu,hanh_khach.so_dien_thoai;chuyen_di.lich_su_chuyen,noi_bang_theo_khach,khong,trong_ca
+Y05,Mai,marketing,hanh_khach.email;hanh_khach.dong_y_tiep_thi,gui_khuyen_mai,khong,trong_ca
+Y06,Mai,marketing,chuyen_di.diem_don_vi_do_kinh_do,gui_khuyen_mai,khong,trong_ca
+Y07,Sơn,van_hanh_tai_xe,tai_xe.anh_cccd;tai_xe.so_cccd,duyet_ho_so_tai_xe,co,trong_ca
+Y08,Sơn,van_hanh_tai_xe,tai_xe.khai_bao_suc_khoe,xep_ca_tai_xe,khong,ngoai_ca
+Y09,Lan,tong_dai_vien,ho_tro.noi_dung_chat,tra_cuu_khieu_nai,co,ngoai_ca
+Y10,Khoa,nha_khoa_hoc_du_lieu,bao_cao.doanh_thu_theo_kenh_tuan,phan_tich_kenh,khong,trong_ca

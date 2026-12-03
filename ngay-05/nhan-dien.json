@@ -1,0 +1,20 @@
+{
+  "_ghi_chu": "Bộ nhận diện khởi đầu: chỉ có EMAIL và SDT dạng đơn giản. Nhóm sửa SDT và thêm CCCD, BIEN_SO, STK, THE, HO_TEN, DIA_CHI. Mỗi bộ: loai, mau (danh sách regex Python), diem (0–1), ngu_canh (từ đứng trước làm tăng điểm), loai_tru (từ đứng trước làm giảm điểm), kiem_tra (luhn | ma_tinh_cccd | bỏ trống). Ghi nguồn của mỗi bộ vào ngay-05/lab-5.md.",
+  "nguong": 0.5,
+  "nhan_dien": [
+    {
+      "loai": "EMAIL",
+      "mau": ["[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"],
+      "diem": 0.9,
+      "ngu_canh": [],
+      "loai_tru": []
+    },
+    {
+      "loai": "SDT",
+      "mau": ["\\b0\\d{9}\\b"],
+      "diem": 0.6,
+      "ngu_canh": ["số điện thoại", "sđt", "gọi", "liên hệ"],
+      "loai_tru": []
+    }
+  ]
+}

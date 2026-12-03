@@ -1,0 +1,67 @@
+tap_du_lieu,mo_ta,nam,so_dong
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2019,136000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2020,828000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2021,354000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2022,480000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2023,31000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2024,59000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2025,242000
+chuyen_di,Chuyến đi hoàn thành và bị hủy,2026,831000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2021,24300000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2022,6200000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2023,67400000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2024,18900000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2025,83800000
+diem_gps_tho,"Điểm GPS thô từ app tài xế, mỗi 5 giây",2026,71300000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2020,188000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2021,711000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2022,600000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2023,163000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2024,42000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2025,729000
+chat_ho_tro,"Chat giữa khách, tài xế và tổng đài",2026,870000
+ghi_am_tong_dai,Ghi âm cuộc gọi tổng đài,2022,69000
+ghi_am_tong_dai,Ghi âm cuộc gọi tổng đài,2023,84000
+ghi_am_tong_dai,Ghi âm cuộc gọi tổng đài,2024,599000
+ghi_am_tong_dai,Ghi âm cuộc gọi tổng đài,2025,783000
+ghi_am_tong_dai,Ghi âm cuộc gọi tổng đài,2026,134000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2019,475000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2020,40000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2021,397000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2022,507000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2023,328000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2024,890000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2025,747000
+anh_cccd_tai_xe,"Ảnh căn cước tài xế, kể cả tài xế đã nghỉ",2026,219000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2021,427000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2022,150000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2023,190000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2024,309000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2025,52000
+anh_khuon_mat_tai_xe,Ảnh khuôn mặt đối chiếu đăng nhập,2026,199000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2016,70000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2017,879000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2018,452000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2019,541000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2020,762000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2021,102000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2022,608000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2023,629000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2024,441000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2025,280000
+chung_tu_thanh_toan,Chứng từ thanh toán dùng ghi sổ kế toán,2026,572000
+log_dang_nhap,Nhật ký đăng nhập hệ thống nội bộ,2023,548000
+log_dang_nhap,Nhật ký đăng nhập hệ thống nội bộ,2024,879000
+log_dang_nhap,Nhật ký đăng nhập hệ thống nội bộ,2025,730000
+log_dang_nhap,Nhật ký đăng nhập hệ thống nội bộ,2026,855000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2021,6690000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2022,1320000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2023,1980000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2024,5800000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2025,8840000
+du_lieu_gsht,"Dữ liệu thiết bị giám sát hành trình (vị trí, tốc độ, thời gian lái), mỗi 30 giây",2026,4870000
+hinh_anh_lai_xe,Ảnh camera giám sát người lái xe trong cabin,2022,55000
+hinh_anh_lai_xe,Ảnh camera giám sát người lái xe trong cabin,2023,526000
+hinh_anh_lai_xe,Ảnh camera giám sát người lái xe trong cabin,2024,39000
+hinh_anh_lai_xe,Ảnh camera giám sát người lái xe trong cabin,2025,520000
+hinh_anh_lai_xe,Ảnh camera giám sát người lái xe trong cabin,2026,297000

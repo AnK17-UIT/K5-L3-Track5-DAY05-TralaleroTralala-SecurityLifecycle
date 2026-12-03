@@ -1,0 +1,21 @@
+bang,cot,mo_ta,vi_du
+hanh_khach,ho_ten,Họ tên hành khách,Nguyễn Thu Hà
+hanh_khach,so_dien_thoai,Số điện thoại đăng ký,0912 *** ***
+hanh_khach,email,Email nhận hóa đơn,ha.nt@…
+hanh_khach,ngay_sinh,Ngày sinh (khai khi đăng ký),1995-04-12
+hanh_khach,dong_y_tiep_thi,Đồng ý nhận tin khuyến mãi,true
+chuyen_di,diem_don_vi_do_kinh_do,Tọa độ GPS điểm đón,"21.0285, 105.8542"
+chuyen_di,lich_su_chuyen,Danh sách chuyến của một hành khách theo thời gian,"CX48001, CX48027…"
+chuyen_di,gia_cuoc_vnd,Giá cước một chuyến,64000
+thanh_toan,so_the_token,Mã thay thế số thẻ do cổng thanh toán cấp,tok_9f2c…
+thanh_toan,so_the_4_so_cuoi,Bốn số cuối của thẻ,4417
+tai_xe,so_cccd,Số căn cước của tài xế,0790… (12 số)
+tai_xe,anh_cccd,Ảnh chụp căn cước hai mặt (eKYC),cccd_TX0023.jpg
+tai_xe,anh_khuon_mat,Ảnh khuôn mặt dùng đối chiếu khi đăng nhập,face_TX0023.jpg
+tai_xe,bien_so_xe,Biển số xe,51F-123.45
+tai_xe,so_tai_khoan_ngan_hang,Tài khoản nhận thu nhập,0011… (13 số)
+tai_xe,khai_bao_suc_khoe,Tự khai bệnh mãn tính khi đăng ký lái xe,huyết áp cao
+tai_xe,diem_danh_gia,Điểm đánh giá trung bình của tài xế,"4,87"
+ho_tro,noi_dung_chat,Nội dung chat với tổng đài,“Đón tôi ở số 12…”
+bao_cao,doanh_thu_theo_kenh_tuan,Doanh thu tổng hợp theo kênh mỗi tuần,"1,2 tỷ đồng"
+cong_ty,bang_gia_cong_bo,Bảng giá cước công bố trên website,12.000đ/km

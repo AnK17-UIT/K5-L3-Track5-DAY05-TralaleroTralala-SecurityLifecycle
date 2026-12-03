@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+.env
+ket-qua/phat_hien_*.csv
+ket-qua/chat_dev_da_che.csv

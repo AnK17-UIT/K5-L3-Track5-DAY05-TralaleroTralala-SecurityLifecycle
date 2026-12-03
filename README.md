@@ -63,7 +63,7 @@ flowchart LR
 |---|---|---|
 | 0:00–0:10 | Mở đầu: một cấu hình sai, khoảng 106 triệu hồ sơ. Bình chọn "Mã hóa hết là dữ liệu an toàn" | Câu trả lời để so lúc cuối giờ |
 | 0:10–0:30 | Chu trình 1 · Phân loại: bốn lớp, dữ liệu cá nhân cơ bản và nhạy cảm, phân loại 20 trường | [`ngay-05/phan-loai-truong.csv`](ngay-05/phan-loai-truong.csv) |
-| 0:30–0:50 | Chu trình 2 · Truy cập: đặc quyền tối thiểu, RBAC và ABAC, hàng và cột, tách nhiệm vụ. Coach có thể dùng [vòng phản biện 6 phút](docs/handouts/16-phan-bien-quyen-truy-cap.md) để chốt chu trình. | [`ngay-05/ma-tran-truy-cap.csv`](ngay-05/ma-tran-truy-cap.csv) |
+| 0:30–0:50 | Chu trình 2 · Truy cập: đặc quyền tối thiểu, RBAC và ABAC, hàng và cột, tách nhiệm vụ | [`ngay-05/ma-tran-truy-cap.csv`](ngay-05/ma-tran-truy-cap.csv) |
 | 0:50–1:10 | Chu trình 3 · Bảo vệ và vòng đời: sáu tình huống chọn kỹ thuật; lưu giữ, giữ pháp lý, tiêu hủy | Nháp [`ngay-05/lich-luu-giu.csv`](ngay-05/lich-luu-giu.csv) |
 | 1:10–1:20 | Nghỉ | |
 | 1:20–2:10 | **Lab 5** (bốn chặng, bảng dưới) | [`ngay-05/lab-5.md`](ngay-05/lab-5.md) |

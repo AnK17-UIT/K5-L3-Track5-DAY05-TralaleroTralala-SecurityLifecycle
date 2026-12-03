@@ -152,7 +152,8 @@ def kiem_con_trong(g: Path, k: KQ, rel: str):
     p = g / rel
     if not p.exists():
         k.err(f"thiếu {rel}"); return
-    s = p.read_text(encoding="utf-8")
+    # Dòng trích dẫn (">") là hướng dẫn của mẫu, có thể nhắc tới "…"; không tính là ô trống.
+    s = "\n".join(d for d in p.read_text(encoding="utf-8").splitlines() if not d.lstrip().startswith(">"))
     n = s.count("…") + len(re.findall(r"<\.\.\.>|Điền ở Ngày [1-5]\b", s))
     if n:
         k.err(f"{rel}: còn {n} chỗ chưa điền (…, <...> hoặc 'Điền ở Ngày')")

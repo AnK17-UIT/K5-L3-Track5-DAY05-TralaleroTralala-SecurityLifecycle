@@ -3,7 +3,7 @@
 ## Phiếu ra lớp (cá nhân, trên giấy, 5 phút)
 
 1. Nhà khoa học dữ liệu cần nối chat hỗ trợ với chuyến đi theo từng khách, nhưng không được thấy số điện thoại. Chọn **một** kỹ thuật và giải thích vì sao **mã hóa** và **băm không khóa** đều không phải câu trả lời đúng.
-2. Cho trường `tai_xe.anh_khuon_mat`. Ghi lớp nội bộ, loại dữ liệu cá nhân (cơ bản hay nhạy cảm) kèm căn cứ, và một việc phải làm khi tài xế nghỉ việc.
+2. Cho trường `tai_xe.anh_khuon_mat`, dùng để đối chiếu danh tính khi tài xế đăng nhập. Ghi lớp nội bộ, loại dữ liệu cá nhân (cơ bản hay nhạy cảm) kèm căn cứ, và một việc phải làm khi tài xế nghỉ việc.
 
 Mỗi câu 0, 1 hoặc 2 điểm.
 

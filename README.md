@@ -15,14 +15,14 @@
 
 > **Ví dụ hư cấu.** CaseCo (công ty vận hành app đặt xe) và mọi tên, số điện thoại, số căn cước, số tài khoản trong [`du-lieu/`](du-lieu/) là giả lập, sinh ngẫu nhiên. Vụ Capital One (2019) dùng ở phần mở đầu là sự kiện có thật.
 
-Bốn ngày trước, nhóm đã có hội đồng và RACI (Ngày 2), catalog và glossary (Ngày 3), quy tắc chất lượng (Ngày 4). Tất cả mới trả lời "dữ liệu này là gì, của ai, có đúng không". Ngày 5 hỏi phần còn lại: **ai được xem, ở dạng nào, trong bao lâu**. Nhóm phân loại 20 trường của CaseCo, viết ma trận truy cập cho bốn vai trò, dạy máy tìm dữ liệu cá nhân trong chat tổng đài để che trước khi chuyển đi (kể cả trước khi dán vào trợ lý AI), rồi viết lịch lưu giữ. Cuối buổi là **Checkpoint 1**: nộp Data Governance Charter gom kết quả của cả năm ngày.
+Bốn ngày trước, nhóm đã có hội đồng và RACI (Ngày 2), catalog và glossary (Ngày 3), quy tắc chất lượng (Ngày 4). Tất cả mới trả lời "dữ liệu này là gì, của ai, có đúng không". Ngày 5 hỏi phần còn lại: **ai được xem, ở dạng nào, trong bao lâu**. Nhóm phân loại 20 trường của CaseCo, viết ma trận truy cập cho bốn vai trò, dạy máy tìm dữ liệu cá nhân trong chat tổng đài để che trước khi chia sẻ cho người có quyền nhận, rồi viết lịch lưu giữ. Cuối buổi là **Checkpoint 1**: nộp Data Governance Charter gom kết quả của cả năm ngày.
 
-**Hình thức:** ba chu trình, Lab 5 và Checkpoint 1 làm theo nhóm. Mỗi chu trình có ba vai, **đổi sau mỗi chu trình**: Người gõ, Người đọc, Người chạy. Phiếu ra lớp làm một mình.
+**Hình thức:** ba chu trình, Lab 5 và Checkpoint 1 làm theo nhóm. Mỗi chu trình có ba vai, **đổi sau mỗi chu trình**: Người gõ, Người đọc, Người chạy. Phiếu ra lớp và bài viết sau buổi làm cá nhân.
 
 **Dành cho ai:** chỉ cần Python 3.9 trở lên, **không cần cài thư viện**. Lab 5 sửa file JSON và CSV rồi chạy script; regex được giải thích trong [handout 13](docs/handouts/13-huong-dan-lab-5.md). Mở [`docs/lab/huong-dan-hoc-vien-ngay-5.html`](docs/lab/huong-dan-hoc-vien-ngay-5.html) bằng trình duyệt để xem việc từng phần. [Xem các chặng và điểm tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
-- xếp một trường vào **một trong bốn lớp** (Công khai, Nội bộ, Mật, Hạn chế) và chỉ ra nó là dữ liệu cá nhân **cơ bản hay nhạy cảm** theo Nghị định 356/2025/NĐ-CP;
+- xếp một trường vào **một trong bốn lớp** (Công khai, Nội bộ, Mật, Hạn chế) và chỉ ra nó là dữ liệu cá nhân **cơ bản, nhạy cảm** hay không phải dữ liệu cá nhân theo [Nghị định 356/2025/NĐ-CP](https://vanban.chinhphu.vn/?docid=216387&pageid=27160&typegroupid=4);
 - viết ma trận truy cập theo **đặc quyền tối thiểu**, phân biệt RBAC và ABAC, và quyết định cấp hay từ chối một yêu cầu cụ thể;
 - chọn kỹ thuật bảo vệ đúng chỗ: **mã hóa, token, che tĩnh, che động, giả danh, ẩn danh**, và nói vì sao mã hóa không giải quyết được quyền riêng tư;
 - đo một bộ nhận diện dữ liệu cá nhân bằng **precision, recall, F1** và giải thích vì sao báo nhầm và bỏ sót có giá khác nhau;

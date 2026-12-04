@@ -80,11 +80,17 @@ def kiem_nhan_dien(g: Path, k: KQ):
     else:
         k.ok(f"nhan-dien.json: {len(loai)} loại ({', '.join(sorted(loai))})")
     try:
-        out = subprocess.run([sys.executable, str(g / "scripts/quet_pii.py")], cwd=g, capture_output=True, text=True, timeout=60).stdout
-        tong = [l for l in out.splitlines() if l.startswith("| **Tổng**")]
-        if tong:
-            f1 = tong[-1].split("|")[-2].strip()
-            k.ok(f"F1 trên tập dev: {f1} (để tham khảo; điểm chấm theo tập kiểm của giảng viên)")
+        run = subprocess.run([sys.executable, "-X", "utf8", str(g / "scripts/quet_pii.py")],
+                             cwd=g, capture_output=True, encoding="utf-8", timeout=60)
+        if run.returncode:
+            k.err(f"scripts/quet_pii.py chạy lỗi (mã {run.returncode}); chạy riêng để xem chi tiết")
+            return loai
+        tong = [line for line in run.stdout.splitlines() if line.startswith("| **Tổng**")]
+        if not tong:
+            k.err("scripts/quet_pii.py không in bảng F1 tập dev; chạy riêng để xem chi tiết")
+            return loai
+        f1 = tong[-1].split("|")[-2].strip()
+        k.ok(f"F1 trên tập dev: {f1} (để tham khảo; điểm chấm theo tập kiểm của giảng viên)")
     except Exception as e:  # noqa: BLE001
         k.err(f"không chạy được scripts/quet_pii.py: {e}")
     return loai
@@ -162,7 +168,11 @@ def kiem_con_trong(g: Path, k: KQ, rel: str):
 
 
 def kiem_charter(g: Path, k: KQ):
-    s = (g / "capstone/van-hanh/charter-v0.md").read_text(encoding="utf-8")
+    p = g / "capstone/van-hanh/charter-v0.md"
+    if not p.is_file():
+        k.err("thiếu capstone/van-hanh/charter-v0.md")
+        return
+    s = p.read_text(encoding="utf-8")
     for muc in ["## Vai trò", "## Glossary & catalog", "## Lineage và chất lượng dữ liệu", "## Phân loại, truy cập và vòng đời"]:
         a = s.find(muc)
         if a < 0:
@@ -182,11 +192,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     g = Path(a.path).resolve()
     k = KQ()
-    kiem_phan_loai(g, k)
-    loai = kiem_nhan_dien(g, k)
-    kiem_che(g, k, loai)
-    kiem_ma_tran(g, k)
-    kiem_luu_giu(g, k)
+    try:
+        kiem_phan_loai(g, k)
+        loai = kiem_nhan_dien(g, k)
+        kiem_che(g, k, loai)
+        kiem_ma_tran(g, k)
+        kiem_luu_giu(g, k)
+    except (OSError, UnicodeError, csv.Error, KeyError, AttributeError) as e:
+        k.err(f"Không đọc được dữ liệu kiểm tra: {e}")
     kiem_con_trong(g, k, "ngay-05/lab-5.md")
     if a.checkpoint_1:
         kiem_charter(g, k)
@@ -205,4 +218,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

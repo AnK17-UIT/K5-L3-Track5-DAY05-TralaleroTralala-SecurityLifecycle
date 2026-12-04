@@ -78,9 +78,7 @@ Khi che trước lúc chuyển dữ liệu đi, **bỏ sót đắt hơn báo nh�
 | `che:3` | `**** *** 678` | Người nhận cần đối chiếu vài ký tự cuối với khách |
 | `token` | `TK_SDT_3f9a0c12be` | Cần **nối bảng** hoặc đếm theo người mà không thấy giá trị |
 
-Token ở đây là HMAC-SHA256 với khóa bí mật: cùng một số (dù viết `+84` hay `0`) luôn ra cùng một token, nên vẫn nối được chat với chuyến theo khách. Không có khóa thì không đảo ngược và không đoán được. **Băm thường không có khóa thì đoán được**: số điện thoại Việt Nam chỉ có khoảng một tỷ khả năng, máy tính thử hết trong vài phút.
-
-Token vẫn là **dữ liệu cá nhân đã giả danh** (pseudonymized): ai giữ khóa và bảng đối chiếu vẫn nối lại được người thật. Ẩn danh (anonymized) là không ai nối lại được nữa.
+Token trong lab được tạo bằng HMAC-SHA256 với khóa bí mật. Để nối hai nguồn, cần dùng cùng khóa và cùng cách chuẩn hóa số điện thoại. Giữ khóa ngoài repo và ngoài bản giao cho người phân tích. Token giống nhau vẫn cho phép liên kết các bản ghi, nên dữ liệu đã token hóa vẫn là **dữ liệu cá nhân đã giả danh**. Với ẩn danh, cần đánh giá khả năng nhận diện lại bằng cả dữ liệu bổ sung.
 
 ```bash
 export CASECO_KHOA_TOKEN="mot-chuoi-bi-mat-cua-nhom"      # PowerShell: $env:CASECO_KHOA_TOKEN = "..."
@@ -126,7 +124,7 @@ python3 scripts/kiem_luu_giu.py --ngay 2027-12-31
 
 Script tôn trọng `du-lieu/giu_phap_ly.csv`: dữ liệu đang bị giữ pháp lý thì **không xóa dù đã hết hạn**. Lệnh giữ đã kết thúc thì lịch bình thường chạy lại.
 
-Hai căn cứ đã chắc: chứng từ kế toán theo Nghị định 174/2016/NĐ-CP (chứng từ dùng trực tiếp ghi sổ: tối thiểu 10 năm, Điều 13). Ảnh CCCD, ảnh khuôn mặt là dữ liệu nhạy cảm theo Nghị định 356/2025/NĐ-CP: chỉ giữ chừng nào còn mục đích.
+Hai căn cứ đã chắc: chứng từ kế toán theo Nghị định 174/2016/NĐ-CP (chứng từ dùng trực tiếp ghi sổ: tối thiểu 10 năm, Điều 13). Ảnh thẻ căn cước và dữ liệu sinh trắc học thuộc nhóm nhạy cảm theo [Nghị định 356/2025/NĐ-CP](https://vanban.chinhphu.vn/?docid=216387&pageid=27160&typegroupid=4), khoản 1 Điều 4, điểm i và đ. Với ảnh cá nhân, kiểm tra mục đích và cách xử lý trước khi chọn Điều 3 hay Điều 4. Ghi căn cứ và thời hạn theo mục đích, nghĩa vụ áp dụng và lệnh giữ pháp lý nếu có.
 
 Vì CaseCo kinh doanh vận tải, ba tập có **sàn luật** nhóm tự tìm điều và số tháng: `chuyen_di` (hợp đồng điện tử, Nghị định 158/2024/NĐ-CP), `du_lieu_gsht` và `hinh_anh_lai_xe` (Thông tư 71/2024/TT-BCA). Thời hạn ngắn hơn sàn là sai. Cẩn thận: `diem_gps_tho` đến từ app, không phải thiết bị GSHT.
 

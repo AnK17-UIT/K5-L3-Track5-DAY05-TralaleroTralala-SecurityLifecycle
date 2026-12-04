@@ -66,12 +66,13 @@ Chép từ mục này trong [`capstone/van-hanh/charter-v0.md`](https://github.c
 - **RBAC kết hợp ABAC.** Mặc định từ chối. Vai trò và lớp xác định quyền tối đa, sau đó kiểm tra mục đích và thuộc tính truy cập. Với `HAN_CHE`, bắt buộc `co_ticket` và `trong_ca`. Ứng dụng phải kiểm thêm ticket gắn đúng hồ sơ và hạn chế cột theo tác vụ. Xem [ma trận truy cập](../../ngay-05/ma-tran-truy-cap.csv).
 - **Duyệt và rà quyền Hạn chế.** Người yêu cầu ghi mục đích, phạm vi và hết hạn trong ticket. Owner nghiệp vụ duyệt, custodian cấp và lưu nhật ký. Người yêu cầu không kiêm duyệt hay cấp. Quyền hết hiệu lực khi hết hạn ticket hoặc kết thúc nhiệm vụ. Owner rà quyền hằng quý và khi người dùng đổi vai trò hoặc rời nhóm.
 
+- Kỹ thuật bảo vệ (ý 6): Công khai — kiểm soát quyền sửa và tính toàn vẹn, chỉ công bố bản được duyệt; Nội bộ — mã hóa khi lưu/truyền, xác thực và giới hạn chia sẻ; Mật — mã hóa khi lưu/truyền, quyền tối thiểu, che khi hiển thị và thay định danh khi phân tích; Hạn chế — mã hóa khi lưu/truyền, tách khóa, giới hạn truy cập theo mục đích và ghi nhật ký, chỉ mở dữ liệu thật cần thiết cho yêu cầu hỗ trợ được cấp quyền. Luồng phân tích nội bộ dùng token SDT khi cần nối, các định danh khác thay bằng nhãn theo [chính sách che](../../ngay-05/chinh-sach-che.json); xem giới hạn nhận diện tại [Chặng 1–2](../../ngay-05/lab-5.md). Token là giả danh, không tự hạ lớp dữ liệu; bản chat còn nội dung tự do không được coi là ẩn danh.
+- Quản lý khóa (ý 7): Đề xuất giao Trưởng bộ phận An toàn thông tin chịu trách nhiệm quản lý khóa; custodian được chỉ định vận hành kho bí mật/KMS. Khóa token và khóa mã hóa tách biệt, lưu trong kho bí mật/KMS, không nằm trong repo, log hay dữ liệu xuất. Chỉ danh tính dịch vụ được cấp quyền mới lấy khóa token lúc chạy (qua `CASECO_KHOA_TOKEN`) hoặc dùng thao tác mã hóa/giải mã được cho phép; người nhận dữ liệu và nhà phân tích không được đọc khóa. Quyền quản trị khóa tách khỏi quyền nhận dữ liệu, cấp theo quyền tối thiểu và phê duyệt, ghi nhật ký truy cập, rà quyền định kỳ, luân chuyển có phiên bản và thu hồi khi lộ. Đổi khóa token phải có kế hoạch tái tạo các tập cần nối; không chia sẻ khóa để nối thủ công. Đây là thiết kế cần triển khai, không phải xác nhận đã có KMS trong lab.
+
 Điền ở Ngày 5.
 
 > Thay dòng "Điền ở Ngày 5." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
 >
-> - Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
-> - Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
 > - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: <link ngay-05/lich-luu-giu.csv>
 > - Một câu hỏi về căn cứ pháp lý đã gửi Pháp chế và đang chờ trả lời: <...>
 

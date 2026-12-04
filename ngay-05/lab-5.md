@@ -32,18 +32,19 @@
 
 | Yêu cầu | Kết quả máy in | Nhóm có đồng ý không | Nếu không, nhóm sửa gì trong ma trận |
 |---|---|---|---|
-| Y01 | … | … | … |
-| Y02 | … | … | … |
-| Y03 | … | … | … |
-| Y04 | … | … | … |
-| Y05 | … | … | … |
-| Y06 | … | … | … |
-| Y07 | … | … | … |
-| Y08 | … | … | … |
-| Y09 | … | … | … |
-| Y10 | … | … | … |
+| Y01 | CẤP (`DAY_DU` cả hai trường) | Có. Gọi lại cần họ tên và số đầy đủ của khách thuộc ticket đang xử lý. | Giữ `co_ticket` và `trong_ca`. |
+| Y02 | TỪ CHỐI | Có. Gọi lại khách không cần số căn cước tài xế, kể cả khi có ticket và đang trong ca. | Giữ mục đích riêng cho truy cập Hạn chế của tổng đài. |
+| Y03 | CẤP MỘT PHẦN (`TONG_HOP` giá cước, từ chối GPS) | Có. Có thể khảo sát phân bố giá cước từ số liệu gộp. Tọa độ chính xác cần kiểm soát chặt hơn. | Đổi `TOKEN` thành `TONG_HOP` cho lớp Mật. Token hóa giá làm mất độ lớn cần cho phân tích. |
+| Y04 | TỪ CHỐI | Có. Chỉ trả token số điện thoại không đủ để nối với lịch sử chuyến. | Bỏ `noi_bang_theo_khach` khỏi quy tắc lớp Mật. Nếu có nhu cầu nối được duyệt, dùng mã giả danh chung trong tập phân tích riêng. |
+| Y05 | CẤP (`DAY_DU` cả hai trường) | Có trong luồng gửi. Hệ thống cần địa chỉ nhận và quyết định đồng ý của đúng khách. | Kiểm tra trạng thái đồng ý hiện hành trước khi gửi. Chỉ đưa hai cột cần thiết vào luồng gửi. |
+| Y06 | TỪ CHỐI | Có. Gửi khuyến mãi không cần GPS điểm đón. | Giữ quyền `KHONG` cho marketing trên lớp Hạn chế. |
+| Y07 | CẤP (`DAY_DU` cả hai trường) | Có trong quy trình duyệt eKYC. Cần đối chiếu ảnh giấy tờ và số đã khai. | Giữ cả hai điều kiện và mục đích duyệt hồ sơ. Chỉ mở hồ sơ gắn với ticket. |
+| Y08 | TỪ CHỐI | Có. Yêu cầu thiếu ticket, ngoài ca và mục đích xếp ca không thuộc luồng duyệt hồ sơ. | Giữ nguyên. Nếu xếp ca cần kiểm tra đủ điều kiện, dùng trạng thái đã được duyệt thay cho bản khai sức khỏe. |
+| Y09 | TỪ CHỐI | Có. Có ticket nhưng yêu cầu ngoài ca. | Giữ `trong_ca` và chuyển ticket cho người trực ca. |
+| Y10 | CẤP (`TONG_HOP`) | Có. Phân tích kênh cần doanh thu gộp theo kênh và tuần. | Giữ quyền tổng hợp theo mục đích `phan_tich_kenh`. |
 
-- Một chỗ cần tách nhiệm vụ (segregation of duties) trong CaseCo: …
+- **Tách nhiệm vụ.** Người Vận hành tài xế yêu cầu quyền xem hồ sơ eKYC qua ticket. Owner nghiệp vụ duyệt phạm vi và thời hạn. Custodian cấp và ghi nhật ký quyền theo phê duyệt. Người yêu cầu không tự duyệt hoặc tự cấp quyền.
+- Script mô phỏng quyền theo vai trò, lớp, mục đích, ticket và ca làm. Ứng dụng cần kiểm thêm ticket có gắn với đúng khách hoặc hồ sơ, danh sách cột theo tác vụ và trạng thái đồng ý trước khi gửi tiếp thị. Điều này giới hạn Y01, Y05 và Y07 vào đúng dữ liệu cần thiết dù ma trận cấp quyền theo lớp.
 
 ## Chặng 4 · Lịch lưu giữ
 

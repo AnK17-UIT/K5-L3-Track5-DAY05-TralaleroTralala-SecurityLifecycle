@@ -7,26 +7,80 @@
 
 | Lần chạy | Bộ nhận diện đã có | Precision | Recall | F1 | Báo nhầm đáng chú ý nhất |
 |---|---|---:|---:|---:|---|
-| Khởi đầu | EMAIL, SDT đơn giản | … | … | … | … |
-| Sau khi sửa | … | … | … | … | … |
+| Khởi đầu | EMAIL, SDT đơn giản | 1.00 | 0.14 | 0.25 | Không có FP; 72 FN trên tất cả loại |
+| Sau khi sửa | EMAIL, SDT, CCCD, BIEN_SO, STK, THE | 1.00 | 0.70 | 0.83 | Không có FP; còn 25 FN thuộc HO_TEN, DIA_CHI |
 
-- Bộ nhận diện nào khó nhất, vì sao: …
-- Một báo nhầm nhóm cố ý chấp nhận (và vì sao chấp nhận được): …
-- Nguồn của các mẫu regex (`Nhóm` hoặc tên công cụ AI và phần nhóm sửa): …
+Các chỉ số trên là dòng Tổng do máy in, bao gồm cả hai loại tùy chọn. Output khởi đầu do TV1 cung cấp; lần sau được chạy bằng `python3 scripts/quet_pii.py` sau khi bổ sung cấu hình:
+
+```text
+# Quét chat_dev.csv: 60 tin, 12 phát hiện, ngưỡng 0.5
+| Loại | Đúng | Báo nhầm | Bỏ sót | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| BIEN_SO | 0 | 0 | 9 | 0.00 | 0.00 | 0.00 |
+| CCCD | 0 | 0 | 10 | 0.00 | 0.00 | 0.00 |
+| DIA_CHI | 0 | 0 | 5 | 0.00 | 0.00 | 0.00 |
+| EMAIL | 9 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| HO_TEN | 0 | 0 | 20 | 0.00 | 0.00 | 0.00 |
+| SDT | 3 | 0 | 13 | 1.00 | 0.19 | 0.32 |
+| STK | 0 | 0 | 8 | 0.00 | 0.00 | 0.00 |
+| THE | 0 | 0 | 7 | 0.00 | 0.00 | 0.00 |
+| **Tổng** | 12 | 0 | 72 | 1.00 | 0.14 | 0.25 |
+
+# Quét chat_dev.csv: 60 tin, 59 phát hiện, ngưỡng 0.5
+| Loại | Đúng | Báo nhầm | Bỏ sót | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| BIEN_SO | 9 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| CCCD | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| DIA_CHI | 0 | 0 | 5 | 0.00 | 0.00 | 0.00 |
+| EMAIL | 9 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| HO_TEN | 0 | 0 | 20 | 0.00 | 0.00 | 0.00 |
+| SDT | 16 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| STK | 8 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| THE | 7 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| **Tổng** | 59 | 0 | 25 | 1.00 | 0.70 | 0.83 |
+```
+
+- Tính riêng sáu loại bắt buộc từ các TP/FP/FN trên: khởi đầu TP=12, FP=0, FN=47, Precision=1.00, Recall≈0.2034, F1≈0.3380; sau sửa TP=59, FP=0, FN=0, cả ba chỉ số bằng 1.00. Đây là số tính lại, không phải dòng Tổng máy in. Chưa có F1 tập kiểm; kết quả dev không bảo đảm đạt ngưỡng chấm trên tập kiểm.
+- SDT: thay mẫu chỉ nhận 10 chữ số liền bằng mẫu cho phép đầu `0` hoặc `+84`, dấu cách/chấm giữa chữ số và nhóm đầu di động `[35789]`. D007 minh họa dấu chấm, D031 dấu cách, D011 đầu quốc tế. Cả 13 FN SDT được khắc phục; TP từ 3 lên 16, Precision giữ 1.00, Recall từ 0.19 lên 1.00, F1 từ 0.32 lên 1.00.
+- CCCD: thêm mẫu đúng 12 chữ số, điểm cơ sở 0.30, cộng 0.35 khi có `cccd` hoặc `căn cước`, kiểm tra `ma_tinh_cccd`. Kiểm tra của script chỉ xét độ dài và tiền tố 001–096, không xác thực đầy đủ căn cước. Khắc phục 10 FN; Precision/Recall/F1 từ 0.00 lên 1.00.
+- BIEN_SO: cấu trúc hai số, một chữ hoa, tùy chọn một số, gạch nối, ba số, dấu chấm, hai số; bao phủ D011 và D017. Khắc phục 9 FN; Precision/Recall/F1 từ 0.00 lên 1.00. Chưa hỗ trợ mọi dạng biển hoặc chữ thường.
+- STK: mẫu 8–19 chữ số chỉ tạo ứng viên; điểm cơ sở 0.30 dưới ngưỡng, cần ngữ cảnh `stk` hoặc `tài khoản ngân hàng` để đạt 0.65. Khoảng độ dài là giả thuyết thiết kế, không phải xác thực ngân hàng. Khắc phục 8 FN; Precision/Recall/F1 từ 0.00 lên 1.00.
+- THE: nhận 16 chữ số liền hoặc bốn nhóm bốn số; điểm 0.30, cần ngữ cảnh `thẻ` cộng 0.35 và vượt Luhn. Kiểm tra thất bại trừ 0.50 nên còn 0.15, dưới ngưỡng. Khắc phục 7 FN; Precision/Recall/F1 từ 0.00 lên 1.00. Chưa hỗ trợ mọi độ dài thẻ.
+- EMAIL giữ nguyên, TP=9, FP=FN=0. Ngưỡng chung giữ 0.50. Các thay đổi được đo chung trong một lần chạy sau bổ sung; chưa đo riêng tác động độc lập của từng thành phần regex/ngữ cảnh.
+- Bộ khó nhất là STK vì độ dài chồng lấn SDT, CCCD và THE; ngữ cảnh phía trước có thể thuộc một số khác. Script chỉ xét cửa sổ 40 ký tự phía trước bằng chuỗi con, không hiểu câu; chưa thêm từ loại trừ vì dev chưa cho thấy FP làm căn cứ.
+- Một báo nhầm nhóm cố ý chấp nhận: chưa có trong lần chạy thực tế; không tạo ví dụ giả thành kết quả thực nghiệm. Rủi ro còn lại là ngữ cảnh lây sang số khác và số dính chữ bị lookaround loại bỏ.
+- Kiểm tra bổ sung trên nhãn dev: cả 59 phát hiện bắt buộc khớp chính xác loại và hai ranh giới, không chỉ chồng lấn theo cách chấm của script.
+- Nguồn mẫu: EMAIL kế thừa cấu hình khởi đầu của repo; các mẫu mới do Codex đề xuất, TV1 duyệt, dựa trên định dạng và lỗi của tập dev cùng cơ chế thực tế trong `scripts/quet_pii.py`. Không coi đây là mẫu chính thức của cơ quan cấp giấy tờ/ngân hàng. Không dùng tập kiểm để chỉnh regex, điểm, ngưỡng hoặc ngoại lệ.
 
 ## Chặng 2 · Che theo người nhận
 
+Người nhận của chính sách đang thực thi là nhà khoa học dữ liệu nội bộ được cấp quyền, cần nối chat với chuyến theo khách qua SDT. Script đọc chính sách phẳng theo loại, không tự chọn theo vai trò; bảng phân biệt người nhận bên dưới là yêu cầu cho từng luồng, không phải tính năng đã có của script. Chính sách che không cấp quyền truy cập: ma trận hiện tại từ chối yêu cầu Y04. Bản xuất này chỉ chuẩn bị cho một tập phân tích riêng; chỉ được giao cho người nhận sau khi owner nghiệp vụ duyệt nhu cầu nối, phạm vi và thời hạn, đồng thời thiết lập quyền cho luồng riêng. Chưa có bằng chứng phê duyệt này trong lab; không diễn giải token thành quyền nối tự động.
+
 | Loại | Toán tử trong `chinh-sach-che.json` | Người nhận bản đã che | Vì sao chọn toán tử này |
 |---|---|---|---|
-| SDT | … | … | … |
-| CCCD | … | … | … |
-| STK | … | … | … |
-| THE | … | … | … |
-| HO_TEN | … | … | … |
+| EMAIL | `thay:<EMAIL>` | Nhà khoa học dữ liệu nội bộ | Giữ dấu hiệu có email, không cần địa chỉ thật hoặc nối bằng email |
+| SDT | `token` | Nhà khoa học dữ liệu nội bộ | Nối theo khách mà không cung cấp số thật; chỉ dùng vì có nhu cầu nối |
+| CCCD | `thay:<CCCD>` | Nhà khoa học dữ liệu nội bộ | Không cần định danh căn cước hoặc giữ đuôi số để phân tích chat |
+| BIEN_SO | `thay:<BIEN_SO>` | Nhà khoa học dữ liệu nội bộ | Giữ ngữ nghĩa nhắc tới xe; không cần theo dõi xe cụ thể |
+| STK | `thay:<STK>` | Nhà khoa học dữ liệu nội bộ | Phân tích sự cố chuyển tiền không cần số tài khoản hoặc token tài khoản |
+| THE | `thay:<THE>` | Nhà khoa học dữ liệu nội bộ | Không cần đối soát từng thẻ; không giữ đuôi số ngoài mục đích cần thiết |
+| HO_TEN | `thay:<HO_TEN>` | Nhà khoa học dữ liệu nội bộ | Không cần tên thật; cấu hình dự phòng, hiện chưa có bộ nhận diện |
+| DIA_CHI | `thay:<DIA_CHI>` | Nhà khoa học dữ liệu nội bộ | Không cần địa chỉ chi tiết; cấu hình dự phòng, hiện chưa có bộ nhận diện |
 
-- Nhà khoa học dữ liệu cần nối chat với chuyến theo khách mà không thấy số điện thoại. Toán tử nào làm được, và vì sao `thay` không làm được: …
-- Ai giữ khóa `CASECO_KHOA_TOKEN` (không phải người nhận dữ liệu), và nhân viên tổng đài được thấy số thật trong trường hợp nào: …
-- Bản `ket-qua/chat_kiem_da_che.csv` có được dán vào trợ lý AI công cộng không? Trả lời theo lớp dữ liệu của bản đã che: …
+Không cấu hình `giu`. Không chọn `xoa` vì nhãn loại giúp giữ nghĩa của câu chat. Không chọn `che:n` cho bản phân tích này vì chưa có nhu cầu nghiệp vụ giữ ký tự cuối; che một phần vẫn tiết lộ thông tin. Chính sách không bảo vệ đoạn bị bộ nhận diện bỏ sót.
+
+| Người nhận | Mức hiển thị theo mục đích |
+|---|---|
+| Nhà khoa học dữ liệu nội bộ | Chính sách JSON hiện tại: token SDT phục vụ nối, các loại khác thay nhãn; hạn chế quyền truy cập và mục đích sử dụng |
+| Tổng đài viên xử lý yêu cầu | Mặc định thay nhãn hoặc che một phần nếu cần xác nhận; chỉ mở số thật cần thiết khi khách mở yêu cầu hỗ trợ, qua luồng được cấp quyền và có nhật ký. CSV hiện tại không có cơ chế mở lại số thật |
+| Trợ lý AI | Luồng không cần nối dùng nhãn thay thế thay vì token SDT. Chỉ chia sẻ khi dữ liệu sau xử lý được phân loại và kênh nhận được phép; không dùng trực tiếp bản xuất hiện tại cho AI công cộng |
+
+- Token SDT do script tạo bằng HMAC-SHA256 trên loại và giá trị chuẩn hóa, lấy 10 ký tự hex. Cùng khóa, loại và giá trị chuẩn hóa tạo cùng token; muốn nối với chuyến phải dùng cùng quy tắc và khóa trong dịch vụ được kiểm soát. `thay:<SDT>` làm mọi số thành cùng nhãn nên mất khả năng phân biệt khách. Token rút gọn có rủi ro va chạm; không dùng làm khóa duy nhất mà không kiểm tra va chạm.
+- Token tất định cho phép liên kết giữa các tập, nên vẫn là dữ liệu giả danh, chỉ dùng khi thực sự cần nối; không đồng nghĩa ẩn danh. Chỉ token hóa SDT không bảo đảm nối được khi chat thiếu SDT hoặc một khách đổi số.
+- Đề xuất quản lý khóa: custodian được chỉ định thuộc bộ phận an toàn thông tin giữ khóa trong kho bí mật/KMS; tiến trình token hóa nhận khóa lúc chạy qua biến môi trường. Người nhận dữ liệu không có quyền đọc khóa. Áp dụng quyền tối thiểu, phê duyệt truy cập, ghi nhật ký, luân chuyển có phiên bản và thu hồi khi lộ; tách khóa token khỏi khóa mã hóa. Đây là thiết kế quản trị, không khẳng định kho khóa đã được triển khai. Không ghi giá trị khóa vào repo, log hoặc tài liệu.
+- Bản `ket-qua/chat_kiem_da_che.csv` chưa được coi là Công khai: token còn liên kết được, nội dung tự do có thể còn tên, địa chỉ hoặc định danh bỏ sót. Dev còn 20 FN họ tên và 5 FN địa chỉ; khai báo toán tử không khắc phục việc thiếu bộ nhận diện. Đề xuất giữ bản xuất ở lớp Mật hoặc cao hơn nếu nội dung còn lại yêu cầu, không tự hạ lớp chỉ vì đã token hóa; owner phải phê duyệt phân loại và người nhận trước khi chia sẻ; không dán vào trợ lý AI công cộng.
+- Khi xuất tập kiểm chỉ dùng cấu hình đã chốt từ dev, không dùng nội dung kiểm để tinh chỉnh. Script đồng thời sinh `phat_hien_kiem.csv` chứa giá trị phát hiện thô; không đưa file này vào Git và chỉ quản lý bản chat đã che theo phạm vi TV1.
+- Ghi nhận xuất tập kiểm từ terminal của TV1: lần đầu thiếu biến môi trường nên script cảnh báo dùng khóa mẫu; TV1 đã tạo khóa riêng trong môi trường và chạy lại cùng cấu hình, không còn cảnh báo. Output lần xuất cuối: `# Quét chat_kiem.csv: 180 tin, 157 phát hiện, ngưỡng 0.5`; `Tập kiểm không có nhãn trong repo: giảng viên chấm bằng nhãn riêng.` Đây chỉ là số phát hiện, không phải F1. Giữ `ket-qua/chat_kiem_da_che.csv`, đã xóa file `ket-qua/phat_hien_kiem.csv` vừa sinh. Không dùng thông tin tập kiểm để chỉnh nhận diện; không lưu giá trị khóa vào repo. Khóa hiện ở phiên terminal của TV1, chưa khẳng định đã lưu bền trong kho bí mật; cần chuyển giao qua cơ chế bí mật được duyệt nếu phải tái tạo token hoặc nối tập khác.
 
 ## Chặng 3 · Ma trận truy cập trên 10 yêu cầu
 

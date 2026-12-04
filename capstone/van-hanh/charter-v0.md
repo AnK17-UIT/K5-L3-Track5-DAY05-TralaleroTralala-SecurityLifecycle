@@ -38,15 +38,16 @@
 
 ## Phân loại, truy cập và vòng đời
 
+- **Bốn lớp và cách xử lý.** `CONG_KHAI` được lưu, truyền, chia sẻ và đưa vào công cụ AI theo phạm vi đã duyệt công bố. `NOI_BO` lưu trên hệ thống công ty, truyền qua kênh xác thực và chia sẻ theo nhu cầu công việc. Chỉ dùng công cụ AI nội bộ đã duyệt. `MAT` phải mã hóa khi lưu và truyền, giới hạn người nhận và che trường khi đủ cho mục đích. `HAN_CHE` phải mã hóa khi lưu và truyền, giới hạn quyền theo ticket và ca, ghi nhật ký và chia sẻ theo phê duyệt. Với `MAT` và `HAN_CHE`, tránh đưa dữ liệu gốc vào AI công cộng và chỉ dùng môi trường nội bộ đã được duyệt cho lớp tương ứng.
+- **Phân loại pháp lý.** Catalog ghi `lop` nội bộ và `dlcn` theo Điều 3 hoặc khoản 1 Điều 4 [Nghị định 356/2025/NĐ-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/356-nd.signed.pdf). Trường thuộc danh mục nhạy cảm áp dụng `HAN_CHE` trong Lab 5. Pháp chế đối chiếu dữ liệu quan trọng và cốt lõi ở cấp tập dữ liệu theo [Quyết định 20/2025/QĐ-TTg](https://vanban.chinhphu.vn/?classid=1&docid=214354&pageid=27160). Xem [CSV phân loại](../../ngay-05/phan-loai-truong.csv).
+- **Duyệt trường mới.** Steward ghi mô tả, mục đích, khả năng liên kết, lớp đề xuất và căn cứ vào catalog. Owner nghiệp vụ của tập dữ liệu quyết định trong hai ngày làm việc kể từ khi đủ hồ sơ. Nếu căn cứ pháp lý chưa rõ, chuyển Pháp chế và giữ trường ở trạng thái chờ duyệt trước khi cấp quyền.
+- **RBAC kết hợp ABAC.** Mặc định từ chối. Vai trò và lớp xác định quyền tối đa, sau đó kiểm tra mục đích và thuộc tính truy cập. Với `HAN_CHE`, bắt buộc `co_ticket` và `trong_ca`. Ứng dụng phải kiểm thêm ticket gắn đúng hồ sơ và hạn chế cột theo tác vụ. Xem [ma trận truy cập](../../ngay-05/ma-tran-truy-cap.csv).
+- **Duyệt và rà quyền Hạn chế.** Người yêu cầu ghi mục đích, phạm vi và hết hạn trong ticket. Owner nghiệp vụ duyệt, custodian cấp và lưu nhật ký. Người yêu cầu không kiêm duyệt hay cấp. Quyền hết hiệu lực khi hết hạn ticket hoặc kết thúc nhiệm vụ. Owner rà quyền hằng quý và khi người dùng đổi vai trò hoặc rời nhóm.
+
 Điền ở Ngày 5.
 
 > Thay dòng "Điền ở Ngày 5." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
 >
-> - Bốn lớp dữ liệu của CaseCo và quy tắc xử lý tối thiểu của mỗi lớp (lưu, truyền, chia sẻ, dán vào công cụ AI): <...>
-> - Cách lớp nội bộ khớp với phân loại pháp lý (dữ liệu cá nhân cơ bản, nhạy cảm; dữ liệu quan trọng, cốt lõi): <...>
-> - Ai duyệt phân loại một trường mới, và trong bao lâu: <...>
-> - Mô hình truy cập (RBAC, ABAC hay kết hợp) và một ví dụ điều kiện ABAC: <link ngay-05/ma-tran-truy-cap.csv>
-> - Ai duyệt cấp quyền vào dữ liệu Hạn chế, và nhịp rà quyền: <...>
 > - Kỹ thuật bảo vệ cho từng lớp khi lưu, khi hiển thị, khi đưa sang phân tích: <...>
 > - Khóa token và khóa mã hóa do ai giữ, ở đâu: <...>
 > - Lịch lưu giữ, người ký lệnh xóa, cách lưu bằng chứng xóa, và ai được đặt hoặc gỡ lệnh giữ pháp lý: <link ngay-05/lich-luu-giu.csv>

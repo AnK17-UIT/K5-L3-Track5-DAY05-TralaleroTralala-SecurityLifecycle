@@ -11,7 +11,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | | | | |
-| 2 | | | | |
+| 2 | NguyenQuangDunghe161764 | | | Lab 5: phân loại 20 trường, ma trận RBAC/ABAC và Chặng 3. Checkpoint 1: năm ý đầu về phân loại và truy cập. |
 
 ## Vai trong ba chu trình và Lab 5
 
@@ -32,3 +32,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm:
 - Điều học được:
+
+### @NguyenQuangDunghe161764
+
+- **Việc đã làm.** Kiểm tra ma trận RBAC/ABAC trên 10 yêu cầu truy cập và ghi kết quả vào Chặng 3 của Lab 5.
+- **Điều học được.** Tôi học được cách bảo mật dữ liệu bằng phân loại và cấp quyền tối thiểu. Với dữ liệu Hạn chế, CaseCo kiểm tra cả ticket và ca làm trước khi cấp quyền.

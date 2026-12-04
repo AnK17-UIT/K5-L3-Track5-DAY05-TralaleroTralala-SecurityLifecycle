@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm TralaleroTralala
 
 > Charter này lớn dần qua 13 ngày. **Checkpoint 1 (Ngày 5)** chấm bốn mục: Vai trò (RACI Ngày 2), Glossary & catalog (Ngày 3), Lineage và chất lượng dữ liệu (Ngày 4), Phân loại, truy cập và vòng đời (Ngày 5). Chép ba mục đầu từ fork của các ngày trước. Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -8,33 +8,55 @@
 
 ## Vai trò
 
-Điền ở Ngày 5: chép bảng RACI nhóm làm ở Ngày 2 vào đây (bắt buộc cho Checkpoint 1). Ngày 12 rà lại.
+Chép từ [`capstone/van-hanh/raci.md`](https://github.com/dihnhuonq130104/K5-L3-Track5-DAY02-TapDoanBaChan-GovernanceCouncil/blob/main/capstone/van-hanh/raci.md) của fork Ngày 2 (nhóm Tập Đoàn Ba Chân). Ngày 12 rà lại.
+
+R người làm · A người ký, **đúng một** mỗi dòng · C hỏi ý kiến trước · I báo sau · để trống nếu không liên quan.
+
+TGĐ tổng giám đốc · CT HĐ chủ tịch hội đồng dữ liệu · TK VH, TK TC trưởng khối Vận hành, Tài chính · MKT trưởng Marketing · Steward steward dữ liệu chuyến đi · DE trưởng Data Engineering (custodian, không bao giờ là A).
+
+Sáu dòng đầu chép từ [`ngay-02/lab-hoi-dong.md`](https://github.com/dihnhuonq130104/K5-L3-Track5-DAY02-TapDoanBaChan-GovernanceCouncil/blob/main/ngay-02/lab-hoi-dong.md). Các dòng sau là quyết định nhóm tự tìm trong hồ sơ CaseCo.
+
+| Quyết định | TGĐ | CT HĐ | TK VH | TK TC | MKT | Steward | DPO | DE |
+|---|---|---|---|---|---|---|---|---|
+| Đổi hệ số cước theo tuyến | | C | A | C | I | C | | R |
+| Đổi đơn vị tiền hoặc cách tổng hợp doanh thu | I | A | C | C | C | R | | R |
+| Dùng số điện thoại hành khách cho SMS khuyến mãi | | C | A | | R | C | C | R |
+| Chia sẻ dữ liệu chuyến đi cho đối tác ngoài | I | A | C | | C | C | C | R |
+| Mua công cụ catalog 2 tỷ đồng/năm | A | R | I | C | I | C | I | C |
+| Chuẩn hoá số điện thoại sai định dạng về E.164 | | | I | | | A | | R |
+| Quy tắc ai ở chăm sóc khách hàng được xem chuyến đi, khi nào | | I | A | | | C | C | R |
+| Tắt hệ thống giám sát truy cập dữ liệu trong 6 tháng để giảm chi phí | A | R | C | C | | I | C | R |
+
+### Lý do chọn A cho hai dòng tự tìm
+
+- **Quy tắc chăm sóc khách hàng xem chuyến đi:** ai được dùng dữ liệu của mình và cho việc gì là việc của owner. Dữ liệu chuyến đi chỉ có một owner (Trưởng khối Vận hành), chăm sóc khách hàng là bên dùng, không phải owner thứ hai. Dữ liệu không rời công ty và không cần ngân sách. Rủi ro pháp lý có nhưng xử lý trong quyền owner: DPO và Steward là C. Data Engineering là R (cấp quyền truy cập theo quy tắc), không phải A. Chủ tịch hội đồng là I vì cần biết để ghi sổ quyết định. Bài học từ ca Uber: nhân viên xem được dữ liệu chuyến đi mà không có quy tắc và người ký.
+- **Tắt hệ thống giám sát truy cập:** có hai tín hiệu leo thang. Một là đổi ưu tiên (đánh đổi chi phí lấy kiểm soát an ninh), hai là rủi ro pháp lý và an ninh vì mất khả năng phát hiện truy cập trái phép. Không owner nào tự quyết được, nên lên ban chỉ đạo, Tổng giám đốc ký. Data Engineering là người xin nên là R, không bao giờ là A. Chủ tịch hội đồng là R: chủ trì đánh giá rủi ro, lập tờ trình. Tài chính (chi phí), DPO và Trưởng khối Vận hành (owner chịu rủi ro) là C. Bài học từ ca Equifax: thiết bị giám sát tắt 19 tháng và kẻ tấn công ở trong hệ thống 76 ngày.
 
 ## Glossary & catalog
 
-- Ai sở hữu chương trình catalog (chức danh): …
-- Baseline độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân) trên các dòng catalog, ngày đo (lấy từ `python3 -m labkit`): …
-- Mục tiêu sau 90 ngày (số, hạn và một chỉ số chất lượng đi kèm): …
-- Quy tắc mô tả do AI viết: …
-- Luồng duyệt thuật ngữ (ai đề xuất, ai duyệt, trạng thái nào): …
-- Nhịp rà lại catalog và glossary: …
-- Chỉ số này có thể bị "làm đẹp" thế nào, và nhóm chặn bằng cách nào: …
+Chép từ mục này trong [`capstone/van-hanh/charter-v0.md`](https://github.com/double-n-021/K5-L3-Track5-DAY03-NhungAnhChang3ChanPlus-MetadataCatalog/blob/main/capstone/van-hanh/charter-v0.md) của fork Ngày 3. Bằng chứng: [catalog](https://github.com/double-n-021/K5-L3-Track5-DAY03-NhungAnhChang3ChanPlus-MetadataCatalog/blob/main/capstone/catalog/README.md), [thuật ngữ](https://github.com/double-n-021/K5-L3-Track5-DAY03-NhungAnhChang3ChanPlus-MetadataCatalog/blob/main/capstone/thuat-ngu.md). Các lệnh và script nhắc tới dưới đây thuộc fork Ngày 3.
+
+- Ai sở hữu chương trình catalog (chức danh): Trưởng Văn phòng Governance (Chủ tịch Hội đồng dữ liệu) chịu trách nhiệm chung về khung vận hành catalog; từng bộ dữ liệu trong catalog do một chức danh nghiệp vụ cụ thể làm owner (không giao cho Data Engineering hay IT).
+- Baseline độ phủ "đủ cả ba" (owner, mô tả đã duyệt, dữ liệu cá nhân) trên các dòng catalog, ngày đo (lấy từ `python3 -m labkit`): `11/11` bộ dữ liệu (`100%`: owner `11/11`, mô tả đã duyệt `11/11`, dữ liệu cá nhân `11/11`), đo ngày `2026-12-02` bằng `python3 -m labkit` trên 11 bộ dữ liệu lõi của pipeline doanh thu và dữ liệu tài xế CaseCo.
+- Mục tiêu sau 90 ngày (số, hạn và một chỉ số chất lượng đi kèm): Trước ngày `2027-03-02`, đạt độ phủ "đủ cả ba" `>= 90%` cho toàn bộ các bảng Tier-1 phục vụ báo cáo tài chính, vận hành và marketing; kèm chỉ số chất lượng: `>= 95%` bảng qua kiểm tra chọn mẫu hằng tháng khớp đúng schema và đơn vị tiền tệ thực tế, `0` mô tả `[AI, chưa duyệt]` tồn quá 14 ngày và `100%` bộ dữ liệu xuất hiện trong lineage tự động phải có dòng trong catalog.
+- Quy tắc mô tả do AI viết: Mọi mô tả bảng/cột hoặc thuật ngữ do AI gợi ý khi chưa có người rà soát phải bắt đầu bằng tiền tố `[AI, chưa duyệt]` và không được tính vào "mô tả đã duyệt" khi đo độ phủ. Steward phải đối chiếu lại SQL và dữ liệu thực tế trước khi bỏ tiền tố (khi bỏ tiền tố, Steward chịu trách nhiệm như tự viết). AI không được tự chọn owner, steward, cột dữ liệu cá nhân hay CDE; không đưa giá trị dữ liệu cá nhân thật vào prompt.
+- Luồng duyệt thuật ngữ (ai đề xuất, ai duyệt, trạng thái nào): Steward hoặc đại diện khối nghiệp vụ đề xuất (`Nháp`) -> Steward miền kiểm tra đủ 3 thành phần (sự kiện, khoảng thời gian, hệ thống nguồn), phần loại trừ và đối chiếu với SQL (`Chờ duyệt`) -> Người duyệt đúng tầng ký ban hành: `Owner của mảng` nếu thuật ngữ chỉ dùng nội bộ 1 khối, hoặc `Chủ tịch Hội đồng dữ liệu` nếu dùng chung nhiều khối (không ghi chung chung là "Hội đồng") -> chuyển trạng thái `Đã duyệt` kèm số phiên bản và ngày hiệu lực.
+- Nhịp rà lại catalog và glossary: Steward rà soát hằng tháng và ngay khi có thay đổi schema/pipeline (hoặc khi `python3 scripts/lineage.py --ghi` cảnh báo bộ dữ liệu mới chưa có trong catalog); Chủ tịch Hội đồng dữ liệu cùng các Owner nghiệp vụ rà soát và ký xác nhận toàn diện hằng quý.
+- Chỉ số này có thể bị "làm đẹp" thế nào, và nhóm chặn bằng cách nào: Có thể bị làm đẹp bằng cách dùng AI sinh mô tả hàng loạt rồi gỡ `[AI, chưa duyệt]` mà không kiểm chứng thực tế, viết mô tả sáo rỗng, gán đại owner cho đội kỹ thuật, hoặc loại bớt bảng đang thiếu khỏi catalog để giữ tỷ lệ `100%`. Nhóm chặn bằng 4 lớp: (1) chỉ đếm mô tả đã bỏ tag `[AI, chưa duyệt]`; (2) đối chiếu tự động giữa `lineage.py` và catalog để phát hiện bảng bị bỏ sót; (3) kiểm tra chọn mẫu ngẫu nhiên hằng tháng đối chiếu mô tả với SQL/dữ liệu thật (như kiểm tra cột `don_vi` chứa `nghin_VND` trong `thanh_toan`); (4) Owner nghiệp vụ ký xác nhận định kỳ hằng quý.
 
 ## Lineage và chất lượng dữ liệu
 
-Điền ở Ngày 4 (chép từ fork Ngày 4).
+Chép từ mục này trong [`capstone/van-hanh/charter-v0.md`](https://github.com/double-n-021/K5-L3-Track5-DAY04-NhungAnhChang3Chan-DataQuality/blob/main/capstone/van-hanh/charter-v0.md) của fork Ngày 4. Các đường dẫn trong thư mục `capstone/chat-luong/` và `capstone/skills/` dưới đây nằm trong [fork Ngày 4](https://github.com/double-n-021/K5-L3-Track5-DAY04-NhungAnhChang3Chan-DataQuality/tree/main/capstone), không có trong repo này.
 
-> Thay dòng "Điền ở Ngày 4." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Owner chương trình chất lượng dữ liệu (chức danh): <một chức danh, không phải đơn vị hay Data Engineering>
-> - CDE trọng yếu và số quy tắc của mỗi CDE: <từ capstone/chat-luong/quy-tac-cde.md>
-> - Mức sự cố 1/2/3 và SLA khoanh vùng: <từ capstone/chat-luong/sla.csv>
-> - Quy tắc nào chặn pipeline, quy tắc nào chỉ cảnh báo, và vì sao: <...>
-> - Lineage cột và thay đổi nguồn nguy hiểm nhất: <link capstone/chat-luong/lineage-cot.md>
-> - Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: <...>
-> - Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): <một ví dụ của CaseCo>
-> - Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
-> - Nhịp rà quy tắc và ngưỡng: <...>
+- Owner chương trình chất lượng dữ liệu (chức danh): Chủ tịch Hội đồng dữ liệu
+- CDE trọng yếu và số quy tắc của mỗi CDE: Tổng 12 quy tắc (`DQ-R01`–`DQ-R12`) trong `capstone/chat-luong/quy-tac-cde.md` phủ 6 chiều chất lượng cho các CDE trọng yếu: `chuyen_di.gia_cuoc_vnd` (2 quy tắc: `DQ-R01`, `DQ-R02`), `chuyen_di.trang_thai` (2 quy tắc: `DQ-R03`, `DQ-R04`), `chuyen_di.tai_xe_id` (2 quy tắc: `DQ-R05`, `DQ-R06`), `chuyen_di.kenh` (1 quy tắc: `DQ-R07`), `thanh_toan.so_tien` (2 quy tắc: `DQ-R08`, `DQ-R09`), `thanh_toan.don_vi` (1 quy tắc: `DQ-R10`), `chuyen_di.ghi_nhan_luc` (1 quy tắc: `DQ-R11`) và `chuyen_di.chuyen_id` (1 quy tắc: `DQ-R12`).
+- Mức sự cố 1/2/3 và SLA khoanh vùng: Định nghĩa khớp 1-1 trong `capstone/chat-luong/sla.csv` — Mức 1 (nghiêm trọng: sai đơn vị `nghin_VND`, sai `so_tien <= 0`, thiếu `gia_cuoc_vnd`, giá trị `trang_thai`/`kenh` ngoài danh sách): SLA khoanh vùng 2 giờ; Mức 2 (trung bình: cước âm/quá nhỏ, lệch đối chiếu hai bảng, thiếu/trùng mã tài xế `-B`, trùng `chuyen_id`): SLA khoanh vùng 8 giờ; Mức 3 (nhẹ: trễ nhịp ghi nhận `ghi_nhan_luc > 2 giờ` hoặc lỗi cục bộ không chặn ngày): SLA khoanh vùng 24 giờ.
+- Quy tắc nào chặn pipeline, quy tắc nào chỉ cảnh báo, và vì sao: Các quy tắc liên quan trực tiếp tới thiếu/sai số tiền hoặc sai danh mục phân nhóm báo cáo doanh thu (`DQ-R01` thiếu `gia_cuoc_vnd`, `DQ-R03` `trang_thai` sai miền, `DQ-R07` `kenh` sai miền, `DQ-R08` `so_tien <= 0` hoặc quá nhỏ, `DQ-R10` `don_vi != 'VND'`) đặt mức **chặn** vì thà báo cáo ra trễ còn hơn đưa số sai 1.000 lần hoặc tách nhóm sai lên dashboard của Giám đốc Kinh doanh; các lỗi ở từng dòng cần đối chiếu (`DQ-R02` cước âm/quá nhỏ ở `chuyen_di`, `DQ-R04` mâu thuẫn thời gian/hủy có thanh toán, `DQ-R05` thiếu `tai_xe_id`, `DQ-R09` lệch `so_tien` vs `gia_cuoc_vnd`, `DQ-R12` trùng `chuyen_id`) dùng **cách ly** để cô lập bản ghi vi phạm mà vẫn cho dòng sạch chạy tiếp; còn các lỗi cục bộ không cần dừng lô ngày (`DQ-R06` `tai_xe_id` sai mẫu/hậu tố `-B`, `DQ-R11` trễ nhịp ghi nhận `> 2 giờ`) dùng **cảnh báo** để đội vận hành xử lý trong ca mà không tắt luật vì bị chặn giả hằng ngày.
+- Lineage cột và thay đổi nguồn nguy hiểm nhất: Đã lập bản đồ đầy đủ tại [capstone/chat-luong/lineage-cot.md](https://github.com/double-n-021/K5-L3-Track5-DAY04-NhungAnhChang3Chan-DataQuality/blob/main/capstone/chat-luong/lineage-cot.md) gồm các cạnh `DIRECT` và `INDIRECT` (`FILTER`, `JOIN`, `GROUP_BY`, `CONDITIONAL`) tới cả `doanh_thu_theo_kenh` và `dac_trung_tai_xe`. Hai thay đổi nguồn nguy hiểm nhất là: (1) hệ thống thanh toán đổi `thanh_toan.so_tien` sang đơn vị `nghin_VND` mà giữ nguyên kiểu số nguyên (làm hụt doanh thu 1.000 lần nhưng vượt qua schema contract); (2) ứng dụng đổi chuỗi `chuyen_di.trang_thai` (ví dụ `'hoan thanh'`) làm chuyến biến mất âm thầm qua cạnh `FILTER` ở Bước 1 và sai lệch đặc trưng `gia_tb_vnd` qua cạnh `CONDITIONAL` ở Bước 4.
+- Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: Bên cung cấp (đội Ứng dụng chuyến đi và hệ thống Thanh toán) phải thông báo trước tối thiểu 14 ngày trước khi thay đổi kiểu dữ liệu, đơn vị tiền tệ hoặc danh sách giá trị hợp lệ; chi tiết 6 cột CDE và cơ chế chặn được quy định tại `capstone/chat-luong/hop-dong-chat-luong.md`.
+- Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): Tại CaseCo, chi phí **1** (phòng ngừa) là kiểm tra đơn vị `don_vi = 'VND'` và danh sách `trang_thai` ngay tại cổng nhận nguồn trước khi lưu CSV; chi phí **10** (sửa sớm) là cách ly dòng lỗi ở bước `stg_chuyen_di`/`stg_thanh_toan` và chạy lại pipeline trong ca 06:00 trước khi đẩy lên báo cáo; chi phí **100** (để lọt) là để dữ liệu `nghin_VND`, giá âm hoặc mã `TXxxxx-B` lọt lên dashboard của Giám đốc Kinh doanh và bảng `dac_trung_tai_xe` ngày thứ Hai, buộc Kế toán phải đối soát lại doanh thu nhiều tuần và bộ phận Vận hành phải xử lý khiếu nại, bù thưởng cho tài xế bị chấm điểm oan.
+- Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): Trợ lý AI dùng `caseco-dq-rule` và `caseco-dq-incident` chỉ được phép nháp thẻ quy tắc (đánh dấu ngưỡng là "đề xuất"), sinh truy vấn SQL `SELECT` kiểm thử, gom dữ kiện có dẫn nguồn (`D1`, `D2`...) và dừng hỏi khi thiếu dữ kiện; AI tuyệt đối không tự chốt ngưỡng, không tự gán Owner (đặc biệt cấm gán Data Engineering/IT), không bịa nguyên nhân gốc kiểu "nhân viên nhập sai" và không sửa CSV. Steward kiểm tra tính đúng của SQL/dữ kiện, Owner nghiệp vụ ký duyệt ngưỡng và hành động, rồi ghi rõ tên công cụ AI cùng phần chỉnh sửa vào dòng `Nguồn:` trước khi ban hành.
+- Nhịp rà quy tắc và ngưỡng: Steward dữ liệu rà soát xu hướng vi phạm và hiệu chỉnh ngưỡng hằng tháng (hoặc ngay sau mỗi sự cố Mức 1/2 để tránh cảnh báo giả); Owner nghiệp vụ của từng CDE cùng Chủ tịch Hội đồng dữ liệu rà soát tổng thể bộ quy tắc, SLA và hợp đồng chất lượng hằng quý.
 
 ## Phân loại, truy cập và vòng đời
 

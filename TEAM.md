@@ -1,6 +1,6 @@
 # TEAM · Track 5 · Day 05
 
-- **Tên nhóm**
+- **Tên nhóm** TralaleroTralala
 - **Lớp**
 - **Nhóm chấm chéo Checkpoint 1 của chúng tôi**
 
@@ -12,7 +12,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 |---:|---|---|---|---|
 | 1 | AnK17-UIT | | | TV1: nhận diện PII, chính sách che và xuất chat đã che; Chặng 1–2 lab-5.md; ý 6–7 Phân loại, truy cập và vòng đời trong charter |
 | 2 | NguyenQuangDunghe161764 | | | Lab 5: phân loại 20 trường, ma trận RBAC/ABAC và Chặng 3. Checkpoint 1: năm ý đầu về phân loại và truy cập. |
-| 3 | Hung-341 | | | |
+| 3 | Hung-341 | | | TV3: lịch lưu giữ 10 tập dữ liệu, Chặng 4 và Kết luận lab-5.md; chép mục Ngày 2, 3, 4 và viết ý 8–9 trong charter; checkpoint-1.md và soát chéo owner; chạy labkit. |
 
 ## Vai trong ba chu trình và Lab 5
 
@@ -29,10 +29,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON), **Ngư
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @Hung-341
 
-- Việc đã làm:
-- Điều học được:
+- **Việc đã làm.** Viết lịch lưu giữ cho 10 tập dữ liệu, mỗi tập có điều khoản cụ thể hoặc câu hỏi gửi Pháp chế, rồi chạy `kiem_luu_giu.py` ở hai mốc ngày. Soát chéo owner của ba CDE qua fork Ngày 2–5 và phát hiện `gia_cuoc_vnd` lệch owner ở Ngày 4.
+- **Điều học được.** Thời hạn lưu giữ có hai loại. Sàn luật là mức tối thiểu phải giữ, còn với dữ liệu không có sàn thì công ty tự đặt theo mục đích và phải xóa khi hết hạn. Lệnh giữ pháp lý đứng trên lịch, và chỉ người đặt lệnh mới được gỡ.
 
 ### @NguyenQuangDunghe161764
 

@@ -1,4 +1,4 @@
-# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm …
+# Lab 5 · Ai được xem, ở dạng nào, trong bao lâu · Nhóm TralaleroTralala
 
 > Điền trong giờ. Mỗi ô "…" phải được thay bằng nội dung thật trước khi chạy `python3 -m labkit`.
 > Ghi đúng kết quả máy in ra; không chạy lại cho tới khi đẹp.
@@ -102,16 +102,38 @@ Không cấu hình `giu`. Không chọn `xoa` vì nhãn loại giúp giữ nghĩ
 
 ## Chặng 4 · Lịch lưu giữ
 
+Chạy `python scripts/kiem_luu_giu.py` với ngày mặc định 2026-12-03.
+
 | Việc | Tổng số dòng (từ `kiem_luu_giu.py`) |
 |---|---:|
-| XOA | … |
-| AN_DANH | … |
-| LUU_TRU_LANH | … |
-| GIỮ PHÁP LÝ | … |
+| XOA | 222.496.000 |
+| AN_DANH | 1.798.000 |
+| LUU_TRU_LANH | 0 (không tập nào chọn việc này) |
+| GIỮ PHÁP LÝ | 1.989.000 |
 
-- Ba tập có sàn luật vận tải (`chuyen_di`, `du_lieu_gsht`, `hinh_anh_lai_xe`): văn bản, điều, số tháng tối thiểu; và vì sao `diem_gps_tho` không theo sàn GSHT: …
-- Tập dữ liệu nhóm chưa chắc căn cứ pháp lý, và câu hỏi gửi Pháp chế: …
-- Vì sao dữ liệu đang giữ pháp lý không được xóa dù đã hết hạn, và ai được gỡ lệnh giữ: …
-- Ai ký lệnh xóa, và bằng chứng xóa lưu ở đâu: …
+- **Ba tập có sàn luật vận tải.**
+  - `chuyen_di`: 36 tháng. Nghị định 158/2024/NĐ-CP, Điều 18 khoản 2 điểm c, yêu cầu lưu dữ liệu hợp đồng điện tử tối thiểu 03 năm. Điều 7 khoản 6 yêu cầu lưu hợp đồng vận chuyển kèm danh sách hành khách tối thiểu 03 năm. Khi hết hạn, nhóm ẩn danh thay vì xóa: bỏ mã khách, mã tài xế và tọa độ, giữ ngày, kênh và giá cước để báo cáo doanh thu theo kênh.
+  - `du_lieu_gsht`: 12 tháng. Thông tư 71/2024/TT-BCA, Điều 11 khoản 5, yêu cầu đơn vị kinh doanh vận tải lưu dữ liệu từ thiết bị giám sát hành trình tối thiểu 01 năm.
+  - `hinh_anh_lai_xe`: 3 tháng. Cùng Điều 11 khoản 5 Thông tư 71/2024/TT-BCA, dữ liệu hình ảnh người lái xe lưu tối thiểu 03 tháng.
+  - Mốc 03 năm và 01 năm ở Điều 9 khoản 9 của Thông tư 71 là nghĩa vụ của Cục Cảnh sát giao thông với hệ thống của Cục, không áp cho CaseCo.
+  - Script tính hạn từ cuối năm tạo. Vì vậy thời hạn thực tế luôn dài hơn khi tính từ ngày tạo, nên đặt số tháng bằng sàn vẫn đủ.
+  - `diem_gps_tho` không theo sàn GSHT vì nguồn là app tài xế gửi điểm mỗi 5 giây, không phải thiết bị giám sát hành trình mà Thông tư 71 quy định. Nhóm giữ 6 tháng theo mục đích điều phối và tính cước. Tóm tắt chuyến đã nằm trong `chuyen_di`. Quỹ đạo dày như vậy dễ lộ nơi ở và nơi làm của người dùng, nên hết hạn thì xóa.
+- **Tập nhóm chưa chắc căn cứ:** `log_dang_nhap`.
+  - Nhóm tạm áp 12 tháng theo Nghị định 53/2022/NĐ-CP, Điều 27 khoản 3, về nhật ký hệ thống phục vụ điều tra vi phạm pháp luật về an ninh mạng.
+  - Câu hỏi gửi Pháp chế: điều khoản này, qua điểm b khoản 2 Điều 26 Luật An ninh mạng, có áp dụng cho nhật ký đăng nhập hệ thống nội bộ của CaseCo không? Luật An ninh mạng sửa đổi có hiệu lực 01/7/2026 có đổi mốc 12 tháng không?
+  - Năm tập không có sàn luật (`chat_ho_tro`, `ghi_am_tong_dai`, `diem_gps_tho`, `anh_cccd_tai_xe`, `anh_khuon_mat_tai_xe`) đặt thời hạn theo mục đích, căn cứ Luật 19/2023/QH15 Điều 16, 17, 20. Mỗi tập có câu hỏi riêng gửi Pháp chế trong cột `ghi_chu` của `lich-luu-giu.csv`.
+- **Giữ pháp lý.**
+  - `chat_ho_tro`, `ghi_am_tong_dai` và `du_lieu_gsht` năm 2022 đã quá hạn từ 2023 hoặc 2024 nhưng vẫn giữ. Đây là chứng cứ cho vụ kiện tai nạn tháng 8/2022 đang xét xử. Xóa chứng cứ khi đang tranh chấp có thể bị coi là tiêu hủy chứng cứ, và CaseCo mất khả năng tự bảo vệ.
+  - Lệnh giữ đứng trên lịch lưu giữ. Lệnh chỉ dừng việc xóa của đúng tập và đúng năm, các năm khác vẫn xóa bình thường.
+  - Người đặt lệnh là người gỡ lệnh: Trưởng ban Pháp chế với ba lệnh của vụ kiện, Kế toán trưởng với lệnh thanh tra thuế. Khi gỡ, người đó ghi ngày vào `het_hieu_luc`. Owner dữ liệu và Data Engineering không tự gỡ lệnh.
+  - Lệnh giữ `anh_cccd_tai_xe` năm 2020 đã hết hiệu lực từ 2025-06-30, nên dữ liệu năm 2020 bị xóa như các năm khác.
+- **Ký lệnh xóa và lưu bằng chứng.**
+  - Owner nghiệp vụ của từng tập ký lệnh xóa hoặc ẩn danh theo cột `owner` của `lich-luu-giu.csv`, sau khi kiểm không có lệnh giữ còn hiệu lực. Data Engineering là custodian, thực hiện xóa theo lệnh và không tự quyết định.
+  - Bằng chứng xóa là biên bản ghi tập dữ liệu, năm, số dòng, việc đã làm, ngày, người ký và người thực hiện, kèm bản chạy `kiem_luu_giu.py` của kỳ đó. Biên bản lưu trong hồ sơ quản trị dữ liệu do Hội đồng dữ liệu giữ.
+  - Biên bản không chứa dữ liệu đã xóa. Chứng từ kế toán hủy theo thủ tục tiêu hủy tài liệu kế toán.
 
-**Kết luận:** …
+**Kết luận:**
+
+- Ba lớp kiểm soát trong bài phải đi cùng nhau. Phân loại cho biết trường nào nhạy cảm. Ma trận và chính sách che quyết định ai thấy dữ liệu, thấy ở dạng nào. Lịch lưu giữ quyết định dữ liệu tồn tại bao lâu.
+- Điểm yếu nhất hiện nay là bộ nhận diện trên văn bản tự do. Bộ nhận diện chưa bắt được họ tên, địa chỉ và các định dạng lạ, ví dụ CCCD có dấu cách hay biển số viết thường. Vì vậy nhóm không ẩn danh chat mà xóa khi hết hạn, và giữ cột chat ở lớp Hạn chế.
+- Phần còn mở là sáu câu hỏi gửi Pháp chế: một câu cho mỗi tập không có sàn luật, trong đó có câu dữ liệu GPS từ app có thuộc Thông tư 71/2024 không, và một câu về phạm vi áp dụng của Nghị định 53/2022 cho `log_dang_nhap`. Câu trả lời có thể đổi thời hạn trong lịch, nhưng không đổi cấu trúc kiểm soát.

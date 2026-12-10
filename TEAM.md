@@ -31,8 +31,16 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @Hung-341
 
-- **Việc đã làm.** Viết lịch lưu giữ cho 10 tập dữ liệu, mỗi tập có điều khoản cụ thể hoặc câu hỏi gửi Pháp chế, rồi chạy `kiem_luu_giu.py` ở hai mốc ngày. Soát chéo owner của ba CDE qua fork Ngày 2–5 và phát hiện `gia_cuoc_vnd` lệch owner ở Ngày 4.
-- **Điều học được.** Thời hạn lưu giữ có hai loại. Sàn luật là mức tối thiểu phải giữ, còn với dữ liệu không có sàn thì công ty tự đặt theo mục đích và phải xóa khi hết hạn. Lệnh giữ pháp lý đứng trên lịch, và chỉ người đặt lệnh mới được gỡ.
+- **Việc đã làm.**
+  - Viết `ngay-05/lich-luu-giu.csv` cho 10 tập dữ liệu. Năm tập có sàn luật giữ đúng sàn: `chuyen_di` 36 tháng (NĐ 158/2024), `du_lieu_gsht` 12 tháng và `hinh_anh_lai_xe` 3 tháng (TT 71/2024), `chung_tu_thanh_toan` 120 tháng (NĐ 174/2016), `log_dang_nhap` 12 tháng (NĐ 53/2022). Lý do: luật chỉ quy định mức tối thiểu, giữ lâu hơn là giữ dữ liệu cá nhân không có mục đích.
+  - Năm tập không có sàn luật đặt thời hạn theo mục đích và ghi câu hỏi gửi Pháp chế. Lý do: nhóm không tự tạo căn cứ pháp lý khi không tìm được điều khoản.
+  - `chuyen_di` ẩn danh khi hết hạn, các tập còn lại xóa. Lý do: báo cáo doanh thu theo kênh vẫn cần ngày, kênh và giá cước. Chat và ghi âm thì không ẩn danh được tin cậy, vì bộ nhận diện chưa bắt được họ tên trong chữ tự do.
+  - Chạy `kiem_luu_giu.py` ở hai mốc 2026-12-03 và 2027-12-31 để kiểm lệnh giữ pháp lý và mốc 10 năm của chứng từ. Viết Chặng 4, Kết luận và ý 8–9 trong charter cho khớp với lịch.
+  - Chép mục Ngày 2, 3, 4 vào charter và soát chéo owner của ba CDE qua bốn ngày. Phát hiện `gia_cuoc_vnd` ghi Trưởng khối Tài chính ở Ngày 4, trong khi các ngày khác ghi Trưởng khối Vận hành. Nhóm giữ Trưởng khối Vận hành vì RACI Ngày 2 giao A cho khối này ở quyết định đổi hệ số cước.
+- **Điều học được.**
+  - Sàn luật và mục đích là hai câu hỏi khác nhau: sàn trả lời "phải giữ ít nhất bao lâu", mục đích trả lời "được giữ tối đa bao lâu".
+  - Phải đọc đúng chủ thể của điều khoản. Mốc 3 năm ở Điều 9 Thông tư 71 là nghĩa vụ của Cục Cảnh sát giao thông, không phải của CaseCo.
+  - Lệnh giữ pháp lý đứng trên lịch lưu giữ, chỉ người đặt lệnh mới được gỡ. Một owner ghi lệch ở một file là đủ làm người nhận cảnh báo sự cố bị sai.
 
 ### @NguyenQuangDunghe161764
 
